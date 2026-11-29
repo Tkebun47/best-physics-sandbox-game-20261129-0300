@@ -1,7 +1,8 @@
 # RUNTUH! — Sandbox Fisika
 
-[![make.fun](https://make.fun/badge.svg)](https://make.fun)
-[![Built with make.fun](https://make.fun/badge-built.svg)](https://make.fun)
+[![make.fun · best-physics-sandbox-game-20261129-0300](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/Tkebun47/best-physics-sandbox-game-20261129-0300/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/Tkebun47/best-physics-sandbox-game-20261129-0300/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
 [![Referral](https://make.fun/r/85mwn9zn)](https://make.fun/r/85mwn9zn)
 
 Game sandbox fisika 2D yang berjalan offline di browser desktop dari file statis. Bangun struktur dari balok kayu, kotak, dan roda, jatuhkan bola karet dan bola besi, ledakkan, lalu saksikan semuanya runtuh — dengan mesin fisika verlet yang ditulis dari nol dalam JavaScript vanilla (gravitasi, tabrakan, tongkat yang bisa putus, roda yang bisa dikendarai).
