@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUNTUH! — Sandbox Fisika</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="logo">RUNTUH! <span>sandbox fisika</span></div>
+  <nav class="challenges" aria-label="Tantangan">
+    <button class="challenge active" data-challenge="free">Pasir Bebas</button>
+    <button class="challenge" data-challenge="tower">Runtuhkan Menara</button>
+    <button class="challenge" data-challenge="bridge">Jembatan</button>
+    <button class="challenge" data-challenge="fort">Benteng Tahan</button>
+  </nav>
+  <div class="actions">
+    <button id="btn-test" class="action primary">Uji</button>
+    <button id="btn-pause" class="action">Jeda</button>
+    <button id="btn-restart" class="action">Ulang</button>
+    <button id="btn-clear" class="action">Bersihkan</button>
+  </div>
+</header>
+
+<main id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <aside id="toolbar" aria-label="Alat">
+    <button class="tool active" data-tool="beam"><b>1</b> Balok</button>
+    <button class="tool" data-tool="box"><b>2</b> Kotak</button>
+    <button class="tool" data-tool="wheel"><b>3</b> Roda</button>
+    <button class="tool" data-tool="ball"><b>4</b> Bola</button>
+    <button class="tool" data-tool="steelball"><b>5</b> Bola Besi</button>
+    <button class="tool" data-tool="blast"><b>6</b> Ledakan</button>
+    <button class="tool" data-tool="grab"><b>7</b> Pegang</button>
+    <button class="tool" data-tool="erase"><b>8</b> Hapus</button>
+    <p class="tool-hint">Tombol 1-8 ganti alat</p>
+  </aside>
+  <div id="banner" class="hidden"></div>
+  <div id="title-screen">
+    <div class="title-panel">
+      <h1>RUNTUH!</h1>
+      <p class="subtitle">Sandbox Fisika — bangun, runtuhkan, ulangi</p>
+      <p class="instructions">Pilih alat di kiri, seret di arena. Spasi = mulai / jeda.</p>
+      <ul class="challenge-list">
+        <li><b>Main bebas</b> — bangun apa saja</li>
+        <li><b>Menara merah</b> — jatuhkan dengan bola perusak</li>
+        <li><b>Jurang</b> — seberangkan bola emas ke seberang</li>
+        <li><b>Benteng</b> — menara 300 piksel harus tahan hantaman</li>
+      </ul>
+      <p class="start">Klik atau tekan Spasi untuk bermain</p>
+    </div>
+  </div>
+</main>
+
+<footer id="bottombar">
+  <span id="status-text">Bangun apa saja.</span>
+  <span id="score-text">Skor: 0</span>
+  <span id="hint-text">Seret untuk menarik balok kayu.</span>
+</footer>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

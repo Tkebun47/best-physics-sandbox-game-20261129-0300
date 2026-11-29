@@ -1,0 +1,261 @@
+/* RUNTUH! — tampilan antarmuka di sekitar kanvas game. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #101820;
+  color: #eef2f5;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Bar atas: logo, tantangan, aksi. */
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 14px;
+  background: #1a2634;
+  border-bottom: 1px solid #2c3d4f;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #ffd94d;
+  white-space: nowrap;
+}
+
+.logo span {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #b9c7d3;
+}
+
+.challenges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.challenge, .action {
+  border: 1px solid #3a4f63;
+  background: #243447;
+  color: #eef2f5;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+
+.challenge:hover, .action:hover { background: #2f4358; }
+
+.challenge.active {
+  background: #ffd94d;
+  border-color: #ffd94d;
+  color: #1a2634;
+  font-weight: 700;
+}
+
+.actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.action.primary {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  font-weight: 700;
+}
+
+/* Panggung: kanvas di tengah, toolbar dan layar judul menumpang. */
+#stage {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  background: #0c1218;
+}
+
+#game {
+  display: block;
+  background: #16263f;
+  box-shadow: 0 0 0 1px #2c3d4f;
+}
+
+/* Toolbar kiri dengan 8 alat. */
+#toolbar {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(16, 24, 32, 0.82);
+  border: 1px solid #2c3d4f;
+  border-radius: 10px;
+  padding: 10px;
+  z-index: 5;
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  border: 1px solid #3a4f63;
+  background: #243447;
+  color: #eef2f5;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  min-width: 128px;
+}
+
+.tool b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: #101820;
+  color: #ffd94d;
+  font-size: 12px;
+}
+
+.tool:hover { background: #2f4358; }
+
+.tool.active {
+  background: #ffd94d;
+  border-color: #ffd94d;
+  color: #1a2634;
+  font-weight: 700;
+}
+
+.tool.active b {
+  background: #1a2634;
+  color: #ffd94d;
+}
+
+.tool-hint {
+  margin: 4px 2px 0;
+  font-size: 11px;
+  color: #9fb0bf;
+  max-width: 128px;
+}
+
+/* Spanduk hasil tantangan. */
+#banner {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 800;
+  z-index: 6;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+#banner.win { background: #2e7d32; color: #fff; }
+#banner.lose { background: #b03a2e; color: #fff; }
+#banner.hidden { display: none; }
+
+/* Layar judul di atas dunia yang berjalan. */
+#title-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 14, 20, 0.45);
+  z-index: 8;
+}
+
+#title-screen.hidden { display: none; }
+
+.title-panel {
+  background: rgba(12, 18, 24, 0.92);
+  border: 1px solid #3a4f63;
+  border-radius: 14px;
+  padding: 28px 40px;
+  text-align: center;
+  max-width: 560px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.title-panel h1 {
+  margin: 0;
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #ffd94d;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+.title-panel .subtitle {
+  margin: 10px 0 4px;
+  font-size: 17px;
+  color: #d7e1e9;
+}
+
+.title-panel .instructions {
+  margin: 6px 0 14px;
+  font-size: 14px;
+  color: #9fb0bf;
+}
+
+.challenge-list {
+  text-align: left;
+  margin: 0 auto 14px;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d7e1e9;
+}
+
+.title-panel .start {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffd94d;
+}
+
+/* Bar bawah: status, skor, petunjuk alat. */
+#bottombar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 14px;
+  background: #1a2634;
+  border-top: 1px solid #2c3d4f;
+  font-size: 14px;
+  flex: 0 0 auto;
+}
+
+#status-text { flex: 1 1 auto; }
+#score-text { font-weight: 700; color: #ffd94d; white-space: nowrap; }
+#hint-text { color: #9fb0bf; white-space: nowrap; }
